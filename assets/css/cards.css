@@ -1,0 +1,109 @@
+/* ===== OPEN / EDITORIAL LAYOUT (no cards, no boxes) =====
+   Services = numbered list rows separated by hairlines. Photo appears on hover.
+   Edit this ONE file to change the look on every page (index, services, service pages). */
+
+/* ---------- 0. kill every box look on .card ---------- */
+.card{
+  background:none;border:0;border-radius:0;box-shadow:none;padding:0;
+  transform-style:flat;overflow:visible;
+}
+.card::before,.card:before{display:none!important}
+.card.rv.in.done{transition:opacity .3s,filter .3s,border-color .3s}
+a.card.rv.in.done:has(>.im){transition:padding .35s cubic-bezier(.2,.7,.2,1),background .35s,opacity .3s}
+
+/* ---------- 1. SERVICE LIST (services.html grid, index #prim + #ds) ---------- */
+.grid:has(>a.card>.im){display:block;counter-reset:svc;border-top:1px solid var(--bd);gap:0}
+a.card:has(>.im){
+  position:relative;display:grid;align-items:center;
+  grid-template-columns:64px minmax(0,1fr) minmax(0,1.35fr) 190px 46px;
+  grid-template-rows:auto auto;column-gap:22px;row-gap:0;
+  padding:30px 14px;border-bottom:1px solid var(--bd);
+  text-decoration:none;color:var(--t);
+  transition:padding .35s cubic-bezier(.2,.7,.2,1),background .35s;
+}
+a.card:has(>.im)::before{
+  counter-increment:svc;content:counter(svc,decimal-leading-zero);
+  display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;
+  grid-column:1;grid-row:1/3;align-self:center;
+  font:600 .9rem ui-monospace,monospace;color:var(--m);transition:color .3s;
+}
+a.card:has(>.im)>br,a.card:has(>.im)>.ic{display:none}
+a.card:has(>.im)>small{
+  grid-column:2;grid-row:1;align-self:end;margin:0 0 6px;
+  font:600 .66rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--b);
+}
+a.card:has(>.im)>h3{
+  grid-column:2;grid-row:2;align-self:start;margin:0;
+  font-size:clamp(1.15rem,2vw,1.55rem);font-weight:650;letter-spacing:-.02em;line-height:1.2;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s;
+}
+a.card:has(>.im)>p{grid-column:3;grid-row:1/3;margin:0;font-size:.92rem;line-height:1.6}
+a.card:has(>.im)>p b{display:none}
+/* arrow */
+a.card:has(>.im)::after{
+  content:"\2192";grid-column:5;grid-row:1/3;justify-self:end;
+  display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--bd);font-size:1.05rem;color:var(--t);
+  transition:background .3s,color .3s,border-color .3s,transform .35s;
+}
+/* photo preview, always visible */
+a.card:has(>.im)>.im{
+  grid-column:4;grid-row:1/3;justify-self:end;align-self:center;
+  width:170px;height:104px;margin:0;border-radius:10px;overflow:hidden;
+  opacity:1;translate:0 0;rotate:0deg;pointer-events:none;
+  box-shadow:0 18px 34px -14px rgba(0,0,0,.55);
+  transition:opacity .3s,translate .4s cubic-bezier(.2,.7,.2,1),rotate .4s cubic-bezier(.2,.7,.2,1);
+}
+a.card:has(>.im)>.im i{transition:transform .7s}
+/* hover */
+a.card:has(>.im):hover{
+  padding-left:26px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--a) 9%,transparent),transparent 70%);
+}
+a.card:has(>.im):hover::before{color:var(--b)!important}
+a.card:has(>.im):hover>h3{transform:translateX(6px);color:var(--b)}
+a.card:has(>.im):hover>.im{opacity:1;translate:0 0;rotate:-2deg}
+a.card:has(>.im):hover>.im i{transform:scale(1.08)}
+a.card:has(>.im):hover::after{background:var(--a);border-color:var(--a);color:#fff;transform:rotate(-45deg)}
+/* tablet / mobile */
+@media(max-width:980px){
+  a.card:has(>.im){grid-template-columns:44px minmax(0,1fr) 42px;row-gap:6px;padding:22px 6px}
+  a.card:has(>.im)>p{grid-column:2;grid-row:3;margin-top:6px}
+  a.card:has(>.im)>.im{display:none}
+  a.card:has(>.im)::before{grid-row:1/4}
+  a.card:has(>.im)::after{grid-column:3;grid-row:1/4}
+  a.card:has(>.im):hover{padding-left:6px}
+}
+
+/* ---------- 2. USE-CASE items (index): open columns, hairline on top ---------- */
+.card:not(:has(>.im)):not(.cs>.card){
+  border-top:1px solid var(--bd);padding:22px 4px 8px;
+  transition:border-color .3s,opacity .3s;
+}
+a.card:not(:has(>.im)):hover,.pgm .card:not(:has(>.im)):hover{border-top-color:var(--a)}
+.card:not(:has(>.im)) h3{font-weight:650;letter-spacing:-.01em}
+.card>.ic{font-size:1.5rem}
+/* contact: no outer box */
+.pgm>.card{border-top:0;padding:0}
+
+/* ---------- 3. BLOG list (.cs): simple rows ---------- */
+.cs{display:block;border-top:1px solid var(--bd);gap:0}
+.cs>.card{display:grid;grid-template-columns:56px 1fr;column-gap:20px;align-items:center;padding:22px 6px;border-bottom:1px solid var(--bd);border-top:0}
+.cs .card .th{height:auto;display:block;background:none;animation:none;font-size:1.6rem;text-align:center}
+.cs .card:hover .th{font-size:1.6rem}
+.cs .card .bd{padding:0}
+.cs .card h3{font-size:1.1rem;margin:4px 0 0}
+
+/* ---------- 4. other boxes made open ---------- */
+.stats{background:none!important;border:0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);border-radius:0;gap:0}
+.stats div{background:none!important;border-left:1px solid var(--bd)}
+.stats div:first-child{border-left:0}
+.stats div:hover{background:none;transform:none}
+.acc{background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;margin:0}
+.acc:hover{border-color:var(--a)}
+.acc button,.acc div{padding-left:2px;padding-right:2px}
+.cta{background:none;border:0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);border-radius:0}
+/* service pages: "how it works" without boxes */
+.how div{background:none;border:0;border-top:1px solid var(--bd);border-radius:0;padding:18px 0 0;transition:border-color .3s}
+.how div:hover{background:none;transform:none;border-top-color:var(--a)}
+.how b{font-size:1.4rem}

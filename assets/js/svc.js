@@ -1,0 +1,2 @@
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');var n=x.target.querySelectorAll('[data-n]');n.forEach(function(el){var t=+el.dataset.n,s=el.dataset.s||'',i=0,id=setInterval(function(){i+=t/40;if(i>=t){i=t;clearInterval(id)}el.textContent=Math.round(i)+s},30)});io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.sv .rv').forEach(function(el){io.observe(el)})})();
